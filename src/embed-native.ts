@@ -1,5 +1,6 @@
 import * as fs from "node:fs/promises";
 import * as path from "node:path";
+import { fileURLToPath } from "node:url";
 import packageJson from "../package.json" with { type: "json" };
 import {
 	containsLegacyVersionSentinel,
@@ -24,7 +25,7 @@ export interface NativeEmbedTarget {
 
 /** Inputs for {@link embeddedAddonFiles}. */
 export interface EmbedOptions extends NativeEmbedTarget {
-	/** Directory holding the built `pi_natives.*.node` addons; defaults to this package's `artifacts/`. */
+	/** Directory holding built addons; otherwise use `artifacts/` or the installed platform leaf. */
 	readonly nativeDir?: string;
 	/** Release the embedded addon must be stamped with; defaults to this package's version. */
 	readonly version?: string;
@@ -47,14 +48,26 @@ export interface EmbedOptions extends NativeEmbedTarget {
 export async function embeddedAddonFiles({
 	platform,
 	arch,
-	nativeDir = defaultNativeDir,
+	nativeDir,
 	version = packageJson.version,
 }: EmbedOptions): Promise<Record<string, string | Uint8Array>> {
 	const platformTag = `${platform}-${arch}`;
 	const filename = `pi_natives.${platformTag}.node`;
 
-	// Override keys must equal the bundler's symlink-resolved module paths.
-	const dir = await fs.realpath(nativeDir);
+	// Prefer explicit build outputs, then local artifacts; installed consumers
+	// use the matching optional platform package without loading its addon.
+	let dir: string;
+	try {
+		dir = await fs.realpath(nativeDir ?? defaultNativeDir);
+	} catch (err) {
+		if (nativeDir || (err as NodeJS.ErrnoException).code !== "ENOENT") throw err;
+		const leaf = `@oh-my-pi/pi-natives-${platformTag}`;
+		try {
+			dir = path.dirname(fileURLToPath(import.meta.resolve(leaf)));
+		} catch {
+			throw new Error(`No native addon found for ${platformTag}: install ${leaf} or pass nativeDir`);
+		}
+	}
 	const addonPath = path.join(dir, filename);
 	let bytes: Buffer;
 	try {
