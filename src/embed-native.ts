@@ -5,7 +5,7 @@ import {
 	containsLegacyVersionSentinel,
 	containsVersionStamp,
 	VERSION_STAMP_MAGIC,
-} from "../src/features/version/version-sentinel.ts";
+} from "./features/version/version-sentinel.js";
 
 const defaultNativeDir = path.join(import.meta.dir, "../artifacts");
 

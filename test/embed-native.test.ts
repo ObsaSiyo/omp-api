@@ -4,7 +4,7 @@ import * as fs from "node:fs/promises";
 import * as path from "node:path";
 import { embeddedAddonPath, extractEmbeddedAddon, pruneStaleEmbeddedAddons } from "#features/loader/embedded.js";
 import type { EmbeddedAddon, EmbeddedAddonFile } from "#contracts/loader.js";
-import { embeddedAddonFiles } from "../scripts/embed-native";
+import { embeddedAddonFiles } from "../src/embed-native";
 import { useTempDirs } from "./helpers/tnatives1";
 
 const tempDir = useTempDirs();

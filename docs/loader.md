@@ -10,4 +10,6 @@
 
 The optional platform leaf and `package.json` version must match. A stale file prompts reinstall; a current file paired with an old addon already resident in the process requires restart. For a local Rust build, run `bun run gen:bindings --engine /path/to/omp-engine`, then `bun run build --source <addon.node> --bindings <index.d.ts>`.
 
+Applications compiling a standalone Bun executable import `embeddedAddonFiles` from `@oh-my-pi/pi-natives/embed-native`. The build-time helper validates the addon version before embedding it into Bun's `files` map; its default `artifacts/` directory is inside the installed API package. The package's `prepare` step builds the runtime JS for Git-based installs as well as `prepack` for npm archives.
+
 Tests: `test/loader-candidates.test.ts`, `test/windows-staging.test.ts`, `test/addon-path-characters.test.ts`, and `test/stale-addon-export.test.ts`.
