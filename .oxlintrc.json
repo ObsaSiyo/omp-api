@@ -1,0 +1,15 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "categories": { "correctness": "warn" },
+  "rules": {
+    "eslint/prefer-const": "error",
+    "eslint/no-unused-vars": ["warn", { "argsIgnorePattern": "^_", "varsIgnorePattern": "^_", "caughtErrorsIgnorePattern": "^_" }],
+    "unicorn/no-thenable": "warn",
+    "eslint/no-unused-private-class-members": "warn",
+    "eslint/no-eval": "warn",
+    "typescript/no-explicit-any": "off",
+    "typescript/no-empty-interface": "off",
+    "typescript/no-non-null-assertion": "off"
+  },
+  "ignorePatterns": ["**/vendor/**", "**/node_modules/**", "**/*.d.ts", "src/contracts/**"]
+}

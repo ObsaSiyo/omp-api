@@ -1,0 +1,9 @@
+telemetry = false
+
+[install]
+linker = "hoisted"
+exact = true
+saveTextLockfile = true
+
+[test]
+pathIgnorePatterns = ["**/node_modules/**", "**/.git/**", "**/target/**", "bazel-*/**", "**/bazel-out/**"]
